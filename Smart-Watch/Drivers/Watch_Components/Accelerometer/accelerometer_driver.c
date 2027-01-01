@@ -13,11 +13,11 @@ static uint16_t accelerometer_address = 0;
 bool accelerometer_init(I2C_HandleTypeDef *i2c_handle, uint8_t address){
     uint8_t device_id;
 
-    if(hi2c == null){
+    if(i2c_handle == null){
         return false;
     }
 
-    accelerometer_i2c_handle = hi2c;
+    accelerometer_i2c_handle = i2c_handle;
     accelerometer_address = (uint16_t)(address << 1);
 
     if(!accelerometer_read_register(LIS3DH_WHO_AM_I, &device_id)){
